@@ -8,123 +8,128 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --mc-green:#4a9e4a;--mc-green-dark:#2d6e2d;--mc-green-light:#6dbf6d;
-  --mc-stone:#5a5a5a;--mc-stone-light:#8a8a8a;--mc-stone-dark:#3a3a3a;
-  --mc-bg:#1a1a1a;--mc-panel:#252525;--mc-panel2:#2e2e2e;--mc-panel3:#383838;
-  --mc-border:#444;--mc-border-light:#555;
-  --mc-text:#e8e8e8;--mc-text-muted:#999;--mc-text-dim:#666;
-  --mc-gold:#f0a030;--mc-gold-dark:#b07020;
-  --mc-accent:#5b9bd5;
-  --mc-red:#c0392b;--mc-red-light:#e74c3c;
-  --mc-slot:#1a1a1a;--mc-slot-filled:#1e3a1e;--mc-slot-filled-border:#3a7a3a;
-  --radius:4px;--radius-lg:6px;
+  --g:#4a9e4a;--gd:#2d6e2d;--gl:#6dbf6d;
+  --bg:#1a1a1a;--p1:#252525;--p2:#2e2e2e;--p3:#383838;
+  --b1:#444;--b2:#555;
+  --t1:#e8e8e8;--t2:#999;--t3:#666;
+  --gold:#f0a030;--goldd:#b07020;
+  --acc:#5b9bd5;
+  --red:#c0392b;--redl:#e74c3c;
+  --slot:#1a1a1a;--slotf:#1e3a1e;--slotfb:#3a7a3a;
+  --r:4px;--rl:6px;
 }
-html,body{min-height:100vh;background:var(--mc-bg);color:var(--mc-text);font-family:'Courier New',monospace;font-size:13px;line-height:1.5}
-body{padding:16px}
-.wrap{max-width:1100px;margin:0 auto}
+html,body{min-height:100vh;background:var(--bg);color:var(--t1);font-family:'Courier New',monospace;font-size:13px;line-height:1.5}
+body{padding:14px}
+.wrap{max-width:1200px;margin:0 auto}
 
-.header{background:var(--mc-panel);border:1px solid var(--mc-border);border-radius:var(--radius-lg);padding:12px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.header-icon{width:36px;height:36px;background:var(--mc-green-dark);border:1px solid var(--mc-green);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.header-icon i{font-size:20px;color:var(--mc-green-light)}
-.header-title{font-size:20px;font-weight:500;color:var(--mc-text);flex:1;min-width:160px}
-.badge{background:var(--mc-green-dark);color:var(--mc-green-light);font-size:11px;padding:2px 8px;border-radius:3px;border:1px solid var(--mc-green);letter-spacing:.04em}
-.header-sub{font-size:11px;color:var(--mc-text-muted);width:100%;margin-top:-4px}
+/* header */
+.hdr{background:var(--p1);border:1px solid var(--b1);border-radius:var(--rl);padding:12px 16px;margin-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hdr-icon{width:36px;height:36px;background:var(--gd);border:1px solid var(--g);border-radius:var(--r);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hdr-icon i{font-size:20px;color:var(--gl)}
+.hdr-title{font-size:19px;font-weight:500;flex:1;min-width:160px}
+.badge{background:var(--gd);color:var(--gl);font-size:10px;padding:2px 7px;border-radius:3px;border:1px solid var(--g);letter-spacing:.04em;vertical-align:middle}
+.badge-native{background:#1a3a5c;color:#7ab8e8;border-color:#3a7ab5;font-size:10px;padding:2px 7px;border-radius:3px;letter-spacing:.04em;vertical-align:middle}
+.hdr-sub{font-size:11px;color:var(--t2);width:100%;margin-top:-2px}
 
-.tabs{display:flex;gap:2px;margin-bottom:10px;background:var(--mc-panel);border:1px solid var(--mc-border);border-radius:var(--radius-lg);padding:4px;flex-wrap:wrap}
-.tab{flex:1;min-width:80px;font-family:'Courier New',monospace;font-size:12px;padding:7px 10px;border:1px solid transparent;border-radius:var(--radius);cursor:pointer;background:transparent;color:var(--mc-text-muted);text-align:center;transition:all .15s}
-.tab:hover{background:var(--mc-panel2);color:var(--mc-text)}
-.tab.active{background:var(--mc-green-dark);color:var(--mc-green-light);border-color:var(--mc-green)}
+/* tabs */
+.tabs{display:flex;gap:2px;margin-bottom:10px;background:var(--p1);border:1px solid var(--b1);border-radius:var(--rl);padding:4px;flex-wrap:wrap}
+.tab{flex:1;min-width:70px;font-family:'Courier New',monospace;font-size:12px;padding:6px 8px;border:1px solid transparent;border-radius:var(--r);cursor:pointer;background:transparent;color:var(--t2);text-align:center;transition:all .15s}
+.tab:hover{background:var(--p2);color:var(--t1)}
+.tab.active{background:var(--gd);color:var(--gl);border-color:var(--g)}
 
-.layout{display:grid;grid-template-columns:220px 1fr;gap:10px;align-items:start}
-@media(max-width:560px){.layout{grid-template-columns:1fr}}
+/* layout */
+.layout{display:grid;grid-template-columns:210px 1fr;gap:10px;align-items:start}
+@media(max-width:600px){.layout{grid-template-columns:1fr}}
 
-.panel{background:var(--mc-panel);border:1px solid var(--mc-border);border-radius:var(--radius-lg);padding:12px}
-.panel-title{font-size:10px;color:var(--mc-text-muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--mc-border)}
+/* panels */
+.panel{background:var(--p1);border:1px solid var(--b1);border-radius:var(--rl);padding:12px}
+.ptitle{font-size:10px;color:var(--t2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--b1)}
+.psub{font-size:11px;font-weight:500;color:var(--t2);margin:10px 0 5px;padding-bottom:4px;border-bottom:1px solid var(--b1)}
+.divider{height:1px;background:var(--b1);margin:10px 0}
 
-.gui-list{display:flex;flex-direction:column;gap:4px;margin-bottom:8px}
-.gui-item{display:flex;align-items:center;gap:6px;padding:7px 8px;border:1px solid var(--mc-border);border-radius:var(--radius);cursor:pointer;background:var(--mc-panel2);font-size:12px;color:var(--mc-text-muted);transition:all .1s}
-.gui-item:hover{border-color:var(--mc-border-light);color:var(--mc-text)}
-.gui-item.active-gui{background:var(--mc-green-dark);border-color:var(--mc-green);color:var(--mc-green-light)}
-.gui-item .gname{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gui-item .del-btn{background:none;border:none;color:var(--mc-text-dim);cursor:pointer;padding:0;font-size:14px;line-height:1;flex-shrink:0}
-.gui-item .del-btn:hover{color:var(--mc-red-light)}
+/* gui list */
+.gui-list{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
+.gi{display:flex;align-items:center;gap:6px;padding:6px 8px;border:1px solid var(--b1);border-radius:var(--r);cursor:pointer;background:var(--p2);font-size:12px;color:var(--t2);transition:all .1s}
+.gi:hover{border-color:var(--b2);color:var(--t1)}
+.gi.act{background:var(--gd);border-color:var(--g);color:var(--gl)}
+.gi .gn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xbtn{background:none;border:none;color:var(--t3);cursor:pointer;padding:0;font-size:14px;line-height:1;flex-shrink:0}
+.xbtn:hover{color:var(--redl)}
 
-.btn{font-family:'Courier New',monospace;font-size:12px;padding:6px 12px;border:1px solid var(--mc-border-light);border-radius:var(--radius);background:var(--mc-panel2);color:var(--mc-text);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .1s;white-space:nowrap}
-.btn:hover{background:var(--mc-panel3);border-color:var(--mc-stone-light)}
-.btn-green{background:var(--mc-green-dark);border-color:var(--mc-green);color:var(--mc-green-light)}
-.btn-green:hover{background:#1e5e1e}
-.btn-red{background:#3a1515;border-color:var(--mc-red);color:var(--mc-red-light)}
-.btn-red:hover{background:#4a1a1a}
-.btn-gold{background:#3a2a0a;border-color:var(--mc-gold-dark);color:var(--mc-gold)}
-.btn-gold:hover{background:#4a3515}
+/* buttons */
+.btn{font-family:'Courier New',monospace;font-size:12px;padding:6px 11px;border:1px solid var(--b2);border-radius:var(--r);background:var(--p2);color:var(--t1);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .1s;white-space:nowrap}
+.btn:hover{background:var(--p3);border-color:var(--b2)}
+.btn-g{background:var(--gd);border-color:var(--g);color:var(--gl)}.btn-g:hover{background:#1e5e1e}
+.btn-r{background:#3a1515;border-color:var(--red);color:var(--redl)}.btn-r:hover{background:#4a1a1a}
+.btn-gold{background:#3a2a0a;border-color:var(--goldd);color:var(--gold)}.btn-gold:hover{background:#4a3515}
 .btn-full{width:100%;justify-content:center}
 
-label{font-size:11px;color:var(--mc-text-muted);display:block;margin-bottom:3px}
-input[type=text],input[type=number],select,textarea{
-  width:100%;font-family:'Courier New',monospace;font-size:12px;
-  background:var(--mc-slot);color:var(--mc-text);
-  border:1px solid var(--mc-border);border-radius:var(--radius);
-  padding:6px 8px;outline:none;transition:border-color .1s
-}
-input:focus,select:focus,textarea:focus{border-color:var(--mc-green)}
-select option{background:var(--mc-panel2)}
-textarea{resize:vertical;min-height:56px}
+/* forms */
+label{font-size:11px;color:var(--t2);display:block;margin-bottom:3px}
+input[type=text],input[type=number],select,textarea{width:100%;font-family:'Courier New',monospace;font-size:12px;background:var(--slot);color:var(--t1);border:1px solid var(--b1);border-radius:var(--r);padding:5px 8px;outline:none;transition:border-color .1s}
+input:focus,select:focus,textarea:focus{border-color:var(--g)}
+select option{background:var(--p2)}
+textarea{resize:vertical;min-height:52px}
+.field{margin-bottom:9px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.row3{display:grid;grid-template-columns:1fr 1fr 86px;gap:9px}
+.row4{display:grid;grid-template-columns:1fr 1fr 1fr 86px;gap:9px}
+@media(max-width:500px){.row2,.row3,.row4{grid-template-columns:1fr}}
+.hint{font-size:10px;color:var(--t3);margin-top:2px}
 
-.field{margin-bottom:10px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.row3{display:grid;grid-template-columns:1fr 1fr 90px;gap:10px}
-@media(max-width:500px){.row,.row3{grid-template-columns:1fr}}
-.hint{font-size:10px;color:var(--mc-text-dim);margin-top:3px}
-
+/* slots */
 .slot-grid{display:grid;gap:3px;margin:8px 0}
-.slot{aspect-ratio:1;border:1px solid #3a3a3a;border-radius:3px;cursor:pointer;font-size:9px;color:var(--mc-text-dim);background:var(--mc-slot);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .1s;min-height:38px;padding:2px;overflow:hidden}
-.slot:hover{background:#222;border-color:var(--mc-border-light)}
-.slot.filled{background:var(--mc-slot-filled);border-color:var(--mc-slot-filled-border);color:#6dbf6d}
-.slot.selected{border-color:var(--mc-gold);outline:1px solid var(--mc-gold-dark)}
-.slot .si{font-size:13px}
-.slot .sn{font-size:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.slot{aspect-ratio:1;border:1px solid #3a3a3a;border-radius:3px;cursor:pointer;background:var(--slot);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:all .1s;min-height:36px;padding:2px;overflow:hidden}
+.slot:hover{background:#222;border-color:var(--b2)}
+.slot.filled{background:var(--slotf);border-color:var(--slotfb);color:var(--gl)}
+.slot.selected{border-color:var(--gold);outline:1px solid var(--goldd)}
+.slot .si{font-size:12px;color:inherit}
+.slot .sn{font-size:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;color:inherit}
+.slot .si-empty{font-size:9px;color:var(--t3)}
 
-.divider{height:1px;background:var(--mc-border);margin:12px 0}
-.section-sub{font-size:11px;font-weight:500;color:var(--mc-text-muted);margin:10px 0 5px;padding-bottom:4px;border-bottom:1px solid var(--mc-border)}
-.item-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.item-header span{font-size:12px;color:var(--mc-gold)}
+/* inline list rows */
+.lrow,.erow,.arow{display:flex;gap:5px;margin-bottom:4px;align-items:center}
+.lrow input{flex:1;font-size:11px}
+.erow select{flex:1;font-size:11px}
+.erow input{width:56px;flex:none;font-size:11px}
+.arow select{flex:0 0 160px;font-size:11px}
+.arow input{flex:1;min-width:60px;font-size:11px}
+.arow span.noval{flex:1;font-size:10px;color:var(--t3)}
 
-.action-row{display:flex;gap:6px;margin-bottom:5px;align-items:center;flex-wrap:wrap}
-.action-row select{flex:0 0 160px;font-size:11px}
-.action-row input{flex:1;min-width:80px;font-size:11px}
-.action-row .del-btn,.lore-row .del-btn,.ench-row .del-btn{background:none;border:none;color:var(--mc-text-dim);cursor:pointer;font-size:14px;line-height:1;padding:0}
-.action-row .del-btn:hover,.lore-row .del-btn:hover,.ench-row .del-btn:hover{color:var(--mc-red-light)}
+/* code */
+.code-area{background:#0f0f0f;color:#7ec87e;font-family:'Courier New',monospace;font-size:11.5px;border:1px solid var(--b1);border-radius:var(--rl);padding:14px;white-space:pre;overflow-x:auto;line-height:1.75;min-height:200px}
+.ctoolbar{display:flex;gap:7px;margin-bottom:9px;flex-wrap:wrap;align-items:center}
+.ok{font-size:11px;color:var(--gl);display:none}
 
-.lore-row,.ench-row{display:flex;gap:6px;margin-bottom:5px;align-items:center}
-.lore-row input{flex:1;font-size:11px}
-.ench-row select{flex:1;font-size:11px}
-.ench-row input{width:60px;flex:none;font-size:11px}
+/* install */
+.igrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-bottom:12px}
+.icard{background:var(--p2);border:1px solid var(--b1);border-radius:var(--rl);padding:10px}
+.icard .inum{font-size:10px;color:var(--t3);margin-bottom:4px}
+.icard a{color:var(--acc);font-size:12px;text-decoration:none}
+.icard a:hover{text-decoration:underline}
+.icard p{font-size:11px;color:var(--t2);margin-top:3px}
+.ccgrid{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.cc{font-size:10px;padding:2px 7px;border-radius:3px;font-family:'Courier New',monospace;border:1px solid rgba(255,255,255,.07)}
 
-.code-area{background:#111;color:#7ec87e;font-family:'Courier New',monospace;font-size:12px;border:1px solid var(--mc-border);border-radius:var(--radius-lg);padding:14px;white-space:pre;overflow-x:auto;line-height:1.7;min-height:200px}
-.code-toolbar{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center}
-.ok-msg{font-size:12px;color:var(--mc-green-light);display:none}
-
-.install-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-bottom:12px}
-.install-card{background:var(--mc-panel2);border:1px solid var(--mc-border);border-radius:var(--radius-lg);padding:10px}
-.install-card .inum{font-size:10px;color:var(--mc-text-dim);margin-bottom:4px}
-.install-card a{color:var(--mc-accent);font-size:12px;text-decoration:none}
-.install-card a:hover{text-decoration:underline}
-.install-card p{font-size:11px;color:var(--mc-text-muted);margin-top:3px}
-
-.color-grid{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.cc{font-size:10px;padding:3px 8px;border-radius:3px;cursor:default;font-family:'Courier New',monospace;border:1px solid rgba(255,255,255,.08)}
-
-.empty{text-align:center;padding:60px 20px;color:var(--mc-text-dim)}
-.empty i{font-size:48px;display:block;margin-bottom:10px;color:var(--mc-border-light)}
+/* misc */
+.empty{text-align:center;padding:60px 20px;color:var(--t3)}
+.empty i{font-size:46px;display:block;margin-bottom:10px;color:var(--b2)}
+.ihead{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+.ihead span{font-size:12px;color:var(--gold)}
+.info-box{background:var(--p2);border:1px solid var(--b1);border-left:3px solid var(--g);border-radius:var(--r);padding:8px 10px;font-size:11px;color:var(--t2);margin-bottom:10px;line-height:1.7}
+.warn-box{background:#2a1f0a;border:1px solid var(--goldd);border-left:3px solid var(--gold);border-radius:var(--r);padding:8px 10px;font-size:11px;color:#d4a850;margin-bottom:10px;line-height:1.7}
+code{color:var(--gold);font-family:'Courier New',monospace}
 </style>
 </head>
 <body>
 <div class="wrap">
 
-<div class="header">
-  <div class="header-icon"><i class="ti ti-box"></i></div>
-  <span class="header-title">Skript GUI builder <span class="badge">Paper 26.1.2</span></span>
-  <span class="header-sub">Build custom GUIs visually → generates ready-to-paste .sk code (requires skript-gui addon)</span>
+<div class="hdr">
+  <div class="hdr-icon"><i class="ti ti-box"></i></div>
+  <div style="flex:1;min-width:180px">
+    <div class="hdr-title">Skript GUI builder <span class="badge">Paper 26.1.2</span> <span class="badge-native">No addons needed</span></div>
+    <div class="hdr-sub">Build inventory GUIs visually → generates native Skript 2.15 code, no addon required</div>
+  </div>
 </div>
 
 <div class="tabs">
@@ -133,34 +138,34 @@ textarea{resize:vertical;min-height:56px}
   <button class="tab" onclick="setTab('install')"><i class="ti ti-book"></i> Guide</button>
 </div>
 
-<!-- BUILD TAB -->
+<!-- BUILD -->
 <div id="tab-build">
   <div class="layout">
     <div>
       <div class="panel">
-        <div class="panel-title">GUIs</div>
+        <div class="ptitle">GUIs</div>
         <div id="gui-list" class="gui-list"></div>
-        <button class="btn btn-green btn-full" onclick="newGui()"><i class="ti ti-plus"></i> New GUI</button>
+        <button class="btn btn-g btn-full" onclick="newGui()"><i class="ti ti-plus"></i> New GUI</button>
       </div>
     </div>
-    <div id="editor-area">
+    <div>
       <div id="empty-state" class="empty">
-        <i class="ti ti-box"></i>
+        <i class="ti ti-layout-2"></i>
         <div>No GUIs yet</div>
-        <div style="font-size:11px;margin-top:6px">Click "New GUI" to get started</div>
+        <div style="font-size:11px;margin-top:5px">Click "New GUI" to start building</div>
       </div>
       <div id="editor" style="display:none">
         <div class="panel" style="margin-bottom:10px">
-          <div class="panel-title">GUI settings</div>
-          <div class="row3">
+          <div class="ptitle">GUI settings</div>
+          <div class="row4">
             <div class="field">
               <label>GUI title</label>
-              <input type="text" id="gui-title" placeholder="&6Quest Menu" oninput="syncGui()">
-              <p class="hint">Use & for colors — &6=gold, &a=green</p>
+              <input type="text" id="g-title" placeholder="&6Quest Menu" oninput="syncGui()">
+              <p class="hint">& color codes e.g. &6=gold</p>
             </div>
             <div class="field">
-              <label>Type / size</label>
-              <select id="gui-type" onchange="syncGui();renderSlots()">
+              <label>Inventory type</label>
+              <select id="g-type" onchange="syncGui();renderSlots()">
                 <option value="chest:1">Chest — 1 row (9)</option>
                 <option value="chest:2">Chest — 2 rows (18)</option>
                 <option value="chest:3" selected>Chest — 3 rows (27)</option>
@@ -173,61 +178,84 @@ textarea{resize:vertical;min-height:56px}
             </div>
             <div class="field">
               <label>Open command</label>
-              <input type="text" id="gui-cmd" placeholder="/questmenu" oninput="syncGui()">
+              <input type="text" id="g-cmd" placeholder="/questmenu" oninput="syncGui()">
+            </div>
+            <div class="field">
+              <label>Aliases (optional)</label>
+              <input type="text" id="g-alias" placeholder="/qm, /quests" oninput="syncGui()">
+              <p class="hint">comma separated</p>
             </div>
           </div>
-          <div class="row">
+          <div class="row2">
             <div class="field">
               <label>Permission node (optional)</label>
-              <input type="text" id="gui-perm" placeholder="myplugin.gui.open" oninput="syncGui()">
+              <input type="text" id="g-perm" placeholder="myplugin.gui.open" oninput="syncGui()">
             </div>
             <div class="field">
               <label>Quest variable prefix</label>
-              <input type="text" id="gui-questvar" placeholder="quest" oninput="syncGui()">
+              <input type="text" id="g-qvar" placeholder="quest" oninput="syncGui()">
               <p class="hint">e.g. "quest" → {quest.%player%.*}</p>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label>No-permission message</label>
+              <input type="text" id="g-noperm" placeholder="&cYou don't have permission." oninput="syncGui()">
+            </div>
+            <div class="field">
+              <label>Open sound (optional)</label>
+              <input type="text" id="g-sound" placeholder="block.chest.open" oninput="syncGui()">
             </div>
           </div>
         </div>
 
         <div class="panel">
-          <div class="panel-title">Slot editor — click a slot to configure it</div>
+          <div class="ptitle">Slot editor — click a slot to configure it</div>
           <div id="slot-container"></div>
           <div id="item-panel" style="display:none">
             <div class="divider"></div>
-            <div class="item-header">
-              <span><i class="ti ti-pencil" style="font-size:13px"></i> Editing slot <span id="slot-label">0</span></span>
-              <button class="btn btn-red" onclick="clearSlot()"><i class="ti ti-trash"></i> Clear slot</button>
+            <div class="ihead">
+              <span><i class="ti ti-pencil" style="font-size:12px"></i> Slot <span id="slot-lbl">0</span></span>
+              <button class="btn btn-r" onclick="clearSlot()"><i class="ti ti-trash"></i> Clear</button>
             </div>
             <div class="row3">
               <div class="field">
                 <label>Material</label>
-                <input type="text" id="item-mat" placeholder="diamond_sword" oninput="updateItem()">
+                <input type="text" id="i-mat" placeholder="diamond_sword" oninput="updItem()">
               </div>
               <div class="field">
                 <label>Display name</label>
-                <input type="text" id="item-name" placeholder="&aAccept Quest" oninput="updateItem()">
+                <input type="text" id="i-name" placeholder="&aAccept Quest" oninput="updItem()">
               </div>
               <div class="field">
                 <label>Amount</label>
-                <input type="number" id="item-amt" value="1" min="1" max="64" oninput="updateItem()">
+                <input type="number" id="i-amt" value="1" min="1" max="64" oninput="updItem()">
               </div>
             </div>
-            <div class="field">
-              <label>Custom model data (optional)</label>
-              <input type="number" id="item-cmd-data" placeholder="1001" oninput="updateItem()" style="max-width:160px">
+            <div class="row2">
+              <div class="field">
+                <label>Custom model data (optional)</label>
+                <input type="number" id="i-cmd" placeholder="1001" oninput="updItem()">
+              </div>
+              <div class="field">
+                <label>Item flags (optional)</label>
+                <input type="text" id="i-flags" placeholder="hide_enchants, hide_attributes" oninput="updItem()">
+                <p class="hint">comma separated</p>
+              </div>
             </div>
 
-            <div class="section-sub">Lore lines</div>
+            <div class="psub">Lore lines</div>
             <div id="lore-list"></div>
             <button class="btn" style="margin-top:5px;font-size:11px" onclick="addLore()"><i class="ti ti-plus"></i> Add lore line</button>
 
-            <div class="section-sub" style="margin-top:12px">Enchantments</div>
+            <div class="psub" style="margin-top:10px">Enchantments</div>
             <div id="ench-list"></div>
             <button class="btn" style="margin-top:5px;font-size:11px" onclick="addEnch()"><i class="ti ti-plus"></i> Add enchantment</button>
 
-            <div class="section-sub" style="margin-top:12px">Click actions</div>
+            <div class="psub" style="margin-top:10px">Click actions</div>
+            <div class="info-box" style="margin-top:6px">Actions run when a player clicks this slot. Multiple actions stack and run in order.</div>
             <div id="action-list"></div>
-            <button class="btn btn-green" style="margin-top:6px;font-size:11px" onclick="addAction()"><i class="ti ti-plus"></i> Add action</button>
+            <button class="btn btn-g" style="margin-top:6px;font-size:11px" onclick="addAction()"><i class="ti ti-plus"></i> Add action</button>
           </div>
         </div>
       </div>
@@ -235,271 +263,355 @@ textarea{resize:vertical;min-height:56px}
   </div>
 </div>
 
-<!-- CODE TAB -->
+<!-- CODE -->
 <div id="tab-code" style="display:none">
   <div class="panel">
-    <div class="code-toolbar">
-      <button class="btn btn-green" onclick="copyCode()"><i class="ti ti-copy"></i> Copy to clipboard</button>
-      <button class="btn btn-gold" onclick="dlSk()"><i class="ti ti-download"></i> Download .sk file</button>
-      <span id="ok-msg" class="ok-msg">Copied!</span>
+    <div class="ctoolbar">
+      <button class="btn btn-g" onclick="copyCode()"><i class="ti ti-copy"></i> Copy to clipboard</button>
+      <button class="btn btn-gold" onclick="dlSk()"><i class="ti ti-download"></i> Download .sk</button>
+      <span id="ok" class="ok">Copied!</span>
     </div>
-    <div id="code-out" class="code-area"># Switch to the Build tab and create a GUI first.</div>
+    <div class="warn-box">This code uses <strong>native Skript 2.15 inventory syntax</strong> — no addons required. Drop the .sk file in <code>/plugins/Skript/scripts/</code> and run <code>/skript reload all</code>.</div>
+    <div id="code-out" class="code-area"># No GUIs built yet — go to the Build tab.</div>
   </div>
 </div>
 
-<!-- INSTALL TAB -->
+<!-- GUIDE -->
 <div id="tab-install" style="display:none">
   <div class="panel" style="margin-bottom:10px">
-    <div class="panel-title">Required plugins</div>
-    <div class="install-grid">
-      <div class="install-card">
-        <div class="inum">1. Scripting engine</div>
-        <a href="https://hangar.papermc.io/SkriptLang/Skript" target="_blank">Skript 2.15.3+</a>
-        <p>Supports Paper 1.21.1 – 26.1.2</p>
+    <div class="ptitle">What you need</div>
+    <div class="igrid">
+      <div class="icard">
+        <div class="inum">Required</div>
+        <a href="https://modrinth.com/plugin/skript" target="_blank">Skript 2.15.3</a>
+        <p>Available on Modrinth. Supports Paper 1.21.1 – 26.1.2.</p>
       </div>
-      <div class="install-card">
-        <div class="inum">2. GUI addon</div>
-        <a href="https://github.com/APickledWalrus/skript-gui" target="_blank">skript-gui</a>
-        <p>Adds GUI syntax to Skript</p>
+      <div class="icard">
+        <div class="inum">Required</div>
+        <a href="https://papermc.io/downloads/paper" target="_blank">Paper 26.1.2</a>
+        <p>Skript requires Paper — not Spigot or Vanilla.</p>
       </div>
-      <div class="install-card">
-        <div class="inum">3. Quest backend</div>
-        <span style="color:var(--mc-text-muted);font-size:12px">Your quest plugin .jar</span>
-        <p>Linked via Skript variables</p>
+      <div class="icard">
+        <div class="inum">Optional — quest integration</div>
+        <span style="color:var(--t2);font-size:12px">Your quest plugin .jar</span>
+        <p>GUI actions write to Skript variables that your quest plugin reads.</p>
       </div>
     </div>
-    <div class="section-sub">Installation steps</div>
-    <div style="font-size:12px;color:var(--mc-text-muted);line-height:2.2">
-      1. Drop all <code style="color:var(--mc-gold)">.jar</code> files into <code style="color:var(--mc-gold)">/plugins/</code><br>
-      2. Save the generated <code style="color:var(--mc-gold)">.sk</code> file into <code style="color:var(--mc-gold)">/plugins/Skript/scripts/</code><br>
-      3. Run <code style="color:var(--mc-gold)">/skript reload all</code> in-game<br>
-      4. Test with your open command (e.g. <code style="color:var(--mc-gold)">/questmenu</code>)
+    <div class="warn-box">
+      <strong>No GUI addons needed.</strong> This builder generates code that uses Skript's built-in <code>open chest inventory</code>, <code>on inventory click</code>, and <code>on inventory open</code> — all available natively in Skript 2.15.
+    </div>
+    <div class="psub">Installation</div>
+    <div style="font-size:12px;color:var(--t2);line-height:2.2">
+      1. Drop <code>Skript-2.15.3.jar</code> into <code>/plugins/</code> and restart<br>
+      2. Save the generated <code>.sk</code> file to <code>/plugins/Skript/scripts/</code><br>
+      3. Run <code>/skript reload all</code> in-game<br>
+      4. Test with your open command (e.g. <code>/questmenu</code>)
     </div>
   </div>
 
   <div class="panel" style="margin-bottom:10px">
-    <div class="panel-title">Color codes</div>
-    <div class="color-grid">
-      <span class="cc" style="background:#000;color:#aaa">&amp;0 black</span>
-      <span class="cc" style="background:#0000aa;color:#88aaff">&amp;1 dark blue</span>
-      <span class="cc" style="background:#00aa00;color:#aaffaa">&amp;2 dark green</span>
-      <span class="cc" style="background:#00aaaa;color:#aaffff">&amp;3 dark aqua</span>
-      <span class="cc" style="background:#aa0000;color:#ffaaaa">&amp;4 dark red</span>
+    <div class="ptitle">How the generated code works</div>
+    <div style="font-size:12px;color:var(--t2);line-height:1.9">
+      Each GUI produces three Skript sections:<br><br>
+      <code style="color:var(--gl)">command /yourcommand</code> — opens the inventory when the player runs the command<br>
+      <code style="color:var(--gl)">on inventory open</code> — populates slots when the GUI is opened (checks title to target the right inventory)<br>
+      <code style="color:var(--gl)">on inventory click</code> — handles click actions per slot, cancels default item pickup<br><br>
+      Quest actions write Skript variables like <code>{quest.%player%.quest_id.active}</code> that your quest plugin reads.
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:10px">
+    <div class="ptitle">Color codes</div>
+    <div class="ccgrid">
+      <span class="cc" style="background:#000;color:#aaa">&amp;0</span>
+      <span class="cc" style="background:#0000aa;color:#88aaff">&amp;1 d.blue</span>
+      <span class="cc" style="background:#00aa00;color:#aaffaa">&amp;2 d.green</span>
+      <span class="cc" style="background:#00aaaa;color:#aaffff">&amp;3 d.aqua</span>
+      <span class="cc" style="background:#aa0000;color:#ffaaaa">&amp;4 d.red</span>
       <span class="cc" style="background:#aa00aa;color:#ffaaff">&amp;5 purple</span>
       <span class="cc" style="background:#ffaa00;color:#fff">&amp;6 gold</span>
       <span class="cc" style="background:#aaaaaa;color:#fff">&amp;7 gray</span>
-      <span class="cc" style="background:#555555;color:#ccc">&amp;8 dark gray</span>
+      <span class="cc" style="background:#555;color:#ccc">&amp;8 d.gray</span>
       <span class="cc" style="background:#5555ff;color:#fff">&amp;9 blue</span>
       <span class="cc" style="background:#55ff55;color:#1a4a1a">&amp;a green</span>
       <span class="cc" style="background:#55ffff;color:#1a4a4a">&amp;b aqua</span>
       <span class="cc" style="background:#ff5555;color:#fff">&amp;c red</span>
       <span class="cc" style="background:#ff55ff;color:#fff">&amp;d pink</span>
       <span class="cc" style="background:#ffff55;color:#333">&amp;e yellow</span>
-      <span class="cc" style="background:#ffffff;color:#333">&amp;f white</span>
-      <span class="cc" style="background:#2a2a2a;color:#aaa;font-style:italic">&amp;o italic</span>
-      <span class="cc" style="background:#2a2a2a;color:#eee;font-weight:bold">&amp;l bold</span>
-      <span class="cc" style="background:#2a2a2a;color:#aaa;text-decoration:underline">&amp;n underline</span>
-      <span class="cc" style="background:#2a2a2a;color:#aaa">&amp;r reset</span>
+      <span class="cc" style="background:#fff;color:#333">&amp;f white</span>
+      <span class="cc" style="background:#222;color:#aaa;font-style:italic">&amp;o italic</span>
+      <span class="cc" style="background:#222;color:#eee;font-weight:bold">&amp;l bold</span>
+      <span class="cc" style="background:#222;color:#aaa;text-decoration:underline">&amp;n underline</span>
+      <span class="cc" style="background:#222;color:#aaa">&amp;r reset</span>
     </div>
   </div>
 
   <div class="panel">
-    <div class="panel-title">Quest plugin integration</div>
-    <div style="font-size:12px;color:var(--mc-text-muted);line-height:2">
-      Use <span style="color:var(--mc-gold)">Quest: start quest</span> and <span style="color:var(--mc-gold)">Quest: complete quest</span> actions on slots.<br>
-      Set the <span style="color:var(--mc-gold)">quest variable prefix</span> in GUI settings to match your quest plugin's variable naming.<br><br>
-      Example generated output:<br>
-      <code style="color:#7ec87e;font-size:11px">set {quest.%player%.my_quest.active} to true</code><br>
-      <code style="color:#7ec87e;font-size:11px">send "&aQuest started!" to player</code>
+    <div class="ptitle">Available click actions</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:6px;margin-top:4px">
+      <div class="icard"><strong style="color:var(--t1);font-size:12px">Player command</strong><p>Makes the player execute a command on click</p></div>
+      <div class="icard"><strong style="color:var(--t1);font-size:12px">Console command</strong><p>Runs a command as the server console</p></div>
+      <div class="icard"><strong style="color:var(--t1);font-size:12px">Give item</strong><p>Gives the player an item (type + amount)</p></div>
+      <div class="icard"><strong style="color:var(--t1);font-size:12px">Open GUI</strong><p>Closes this GUI and opens another by command</p></div>
+      <div class="icard"><strong style="color:var(--t1);font-size:12px">Quest: start</strong><p>Sets <code>{prefix.%player%.id.active}</code> to true</p></div>
+      <div class="icard"><strong style="color:var(--t1);font-size:12px">Quest: complete</strong><p>Sets <code>{prefix.%player%.id.complete}</code> to true</p></div>
+      <div class="icard"><strong style="color:var(--t1);font-size:12px">Quest: give reward</strong><p>Calls a custom Skript function for reward logic</p></div>
+      <div class="icard"><strong style="color:var(--t1);font-size:12px">Send message</strong><p>Sends a chat message to the player</p></div>
+      <div class="icard"><strong style="color:var(--t1);font-size:12px">Send title</strong><p>Shows a title + subtitle on screen</p></div>
+      <div class="icard"><strong style="color:var(--t1);font-size:12px">Play sound</strong><p>Plays a sound at the player's location</p></div>
+      <div class="icard"><strong style="color:var(--t1);font-size:12px">Add XP</strong><p>Gives the player experience levels</p></div>
+      <div class="icard"><strong style="color:var(--t1);font-size:12px">Close GUI</strong><p>Closes the inventory</p></div>
     </div>
   </div>
 </div>
 
-</div><!-- end .wrap -->
-
+</div><!-- .wrap -->
 <script>
-let guis=[],activeGui=null,selSlot=null;
-const ENCHS=['sharpness','smite','bane_of_arthropods','knockback','fire_aspect','looting','sweeping_edge','efficiency','silk_touch','unbreaking','fortune','power','punch','flame','infinity','luck_of_the_sea','lure','mending','curse_of_binding','curse_of_vanishing','protection','fire_protection','feather_falling','blast_protection','projectile_protection','thorns','respiration','aqua_affinity','depth_strider'];
-const ACT={run_command:'Player command',give_item:'Give item',open_gui:'Open GUI',quest_start:'Quest: start',quest_complete:'Quest: complete',close_gui:'Close GUI',send_message:'Send message',play_sound:'Play sound',run_console_cmd:'Console command'};
-const ACT_PH={run_command:'/spawn',give_item:'diamond 1',open_gui:'gui_name',quest_start:'quest_id',quest_complete:'quest_id',close_gui:'',send_message:'&aDone!',play_sound:'entity.player.levelup',run_console_cmd:'broadcast Hello'};
+let guis=[],AG=null,SS=null;
+const ENCHS=['sharpness','smite','bane_of_arthropods','knockback','fire_aspect','looting','sweeping_edge','efficiency','silk_touch','unbreaking','fortune','power','punch','flame','infinity','luck_of_the_sea','lure','mending','curse_of_binding','curse_of_vanishing','protection','fire_protection','feather_falling','blast_protection','projectile_protection','thorns','respiration','aqua_affinity','depth_strider','soul_speed','swift_sneak'];
+const ACTS={
+  run_cmd:{l:'Player command',ph:'/spawn'},
+  con_cmd:{l:'Console command',ph:'give %player% diamond 1'},
+  give_item:{l:'Give item',ph:'diamond 1'},
+  open_gui:{l:'Open GUI',ph:'/questmenu'},
+  quest_start:{l:'Quest: start',ph:'quest_id'},
+  quest_complete:{l:'Quest: complete',ph:'quest_id'},
+  quest_reward:{l:'Quest: give reward',ph:'quest_id'},
+  send_msg:{l:'Send message',ph:'&aQuest started!'},
+  send_title:{l:'Send title',ph:'&6Done! | &7Subtitle here'},
+  play_sound:{l:'Play sound',ph:'entity.player.levelup'},
+  add_xp:{l:'Add XP levels',ph:'5'},
+  close_gui:{l:'Close GUI',ph:null}
+};
 
 function sc(g){const t=g.type;if(t==='hopper')return 5;if(t==='dropper')return 9;return parseInt(t.split(':')[1])*9;}
 function gc(g){return g.type==='hopper'?5:9;}
 function strip(s){return(s||'').replace(/&[0-9a-fklmnor]/gi,'');}
-function mc2sk(s){return(s||'').replace(/&([0-9a-fklmnor])/gi,'§$1');}
+function mc(s){return(s||'').replace(/&([0-9a-fklmnor])/gi,'§$1');}
 function esc(s){return(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+function ind(n,s){return' '.repeat(n*4)+s;}
 
 function newGui(){
-  const g={id:'g'+Date.now(),title:'&6Quest Menu',type:'chest:3',cmd:'/questmenu',perm:'',questvar:'quest',slots:{}};
-  g.name=strip(g.title)||'GUI';
-  guis.push(g);activeGui=g;selSlot=null;
-  renderGuiList();renderEditor();setTab('build');
+  const g={id:'g'+Date.now(),title:'&6Quest Menu',type:'chest:3',cmd:'/questmenu',alias:'',perm:'',qvar:'quest',noperm:"&cYou don't have permission.",sound:'',slots:{}};
+  g.name=strip(g.title)||'GUI';guis.push(g);AG=g;SS=null;
+  renderList();renderEditor();setTab('build');
 }
-function selectGui(id){activeGui=guis.find(g=>g.id===id)||null;selSlot=null;renderGuiList();renderEditor();}
-function deleteGui(id,e){e&&e.stopPropagation();guis=guis.filter(g=>g.id!==id);if(activeGui&&activeGui.id===id)activeGui=guis[0]||null;renderGuiList();renderEditor();}
+function selGui(id){AG=guis.find(g=>g.id===id)||null;SS=null;renderList();renderEditor();}
+function delGui(id,e){e&&e.stopPropagation();guis=guis.filter(g=>g.id!==id);if(AG&&AG.id===id)AG=guis[0]||null;renderList();renderEditor();}
 function syncGui(){
-  if(!activeGui)return;
-  activeGui.title=document.getElementById('gui-title').value;
-  activeGui.type=document.getElementById('gui-type').value;
-  activeGui.cmd=document.getElementById('gui-cmd').value;
-  activeGui.perm=document.getElementById('gui-perm').value;
-  activeGui.questvar=document.getElementById('gui-questvar').value;
-  activeGui.name=strip(activeGui.title)||'GUI';
-  renderGuiList();
+  if(!AG)return;
+  AG.title=document.getElementById('g-title').value;
+  AG.type=document.getElementById('g-type').value;
+  AG.cmd=document.getElementById('g-cmd').value;
+  AG.alias=document.getElementById('g-alias').value;
+  AG.perm=document.getElementById('g-perm').value;
+  AG.qvar=document.getElementById('g-qvar').value;
+  AG.noperm=document.getElementById('g-noperm').value;
+  AG.sound=document.getElementById('g-sound').value;
+  AG.name=strip(AG.title)||'GUI';
+  renderList();
 }
-function renderGuiList(){
+function renderList(){
   const el=document.getElementById('gui-list');
-  if(!guis.length){el.innerHTML='';return;}
-  el.innerHTML=guis.map(g=>`<div class="gui-item${activeGui&&activeGui.id===g.id?' active-gui':''}" onclick="selectGui('${g.id}')">
+  el.innerHTML=guis.map(g=>`<div class="gi${AG&&AG.id===g.id?' act':''}" onclick="selGui('${g.id}')">
     <i class="ti ti-box" style="font-size:13px;flex-shrink:0"></i>
-    <span class="gname">${g.name||'GUI'}</span>
-    <button class="del-btn" onclick="deleteGui('${g.id}',event)" aria-label="Delete"><i class="ti ti-x" style="font-size:13px"></i></button>
+    <span class="gn">${g.name||'GUI'}</span>
+    <button class="xbtn" onclick="delGui('${g.id}',event)" aria-label="Delete"><i class="ti ti-x" style="font-size:13px"></i></button>
   </div>`).join('');
 }
 function renderEditor(){
-  const ed=document.getElementById('editor');
-  const em=document.getElementById('empty-state');
-  if(!activeGui){ed.style.display='none';em.style.display='';return;}
+  const ed=document.getElementById('editor'),em=document.getElementById('empty-state');
+  if(!AG){ed.style.display='none';em.style.display='';return;}
   ed.style.display='';em.style.display='none';
-  document.getElementById('gui-title').value=activeGui.title||'';
-  document.getElementById('gui-type').value=activeGui.type||'chest:3';
-  document.getElementById('gui-cmd').value=activeGui.cmd||'';
-  document.getElementById('gui-perm').value=activeGui.perm||'';
-  document.getElementById('gui-questvar').value=activeGui.questvar||'';
+  document.getElementById('g-title').value=AG.title||'';
+  document.getElementById('g-type').value=AG.type||'chest:3';
+  document.getElementById('g-cmd').value=AG.cmd||'';
+  document.getElementById('g-alias').value=AG.alias||'';
+  document.getElementById('g-perm').value=AG.perm||'';
+  document.getElementById('g-qvar').value=AG.qvar||'';
+  document.getElementById('g-noperm').value=AG.noperm||'';
+  document.getElementById('g-sound').value=AG.sound||'';
   renderSlots();
   document.getElementById('item-panel').style.display='none';
-  renderGuiList();
+  renderList();
 }
 function renderSlots(){
-  if(!activeGui)return;
-  const count=sc(activeGui),cols=gc(activeGui);
-  const c=document.getElementById('slot-container');
-  c.innerHTML=`<div class="slot-grid" style="grid-template-columns:repeat(${cols},1fr)">${
-    Array.from({length:count},(_,i)=>{
-      const s=activeGui.slots[i];
-      const filled=!!s&&!!s.material;
-      const sel=selSlot===i;
-      const nm=filled?(s.name?strip(s.name).slice(0,7):s.material.slice(0,7)):'';
-      return `<button class="slot${filled?' filled':''}${sel?' selected':''}" onclick="selSlotFn(${i})" title="Slot ${i}">
-        <span class="si">${filled?'▪':i}</span>
-        <span class="sn">${nm}</span>
-      </button>`;
-    }).join('')
-  }</div>`;
+  if(!AG)return;
+  const n=sc(AG),c=gc(AG);
+  document.getElementById('slot-container').innerHTML=
+    `<div class="slot-grid" style="grid-template-columns:repeat(${c},1fr)">${
+      Array.from({length:n},(_,i)=>{
+        const s=AG.slots[i],f=!!(s&&s.mat);
+        const nm=f?(s.name?strip(s.name).slice(0,7):s.mat.slice(0,7)):'';
+        return `<button class="slot${f?' filled':''}${SS===i?' selected':''}" onclick="selSlot(${i})" title="Slot ${i}">
+          ${f?`<span class="si">▪</span><span class="sn">${nm}</span>`:`<span class="si-empty">${i}</span>`}
+        </button>`;
+      }).join('')
+    }</div>`;
 }
-function selSlotFn(i){
-  if(!activeGui)return;
-  selSlot=i;renderSlots();
-  const panel=document.getElementById('item-panel');
-  panel.style.display='';
-  document.getElementById('slot-label').textContent=i;
-  const s=activeGui.slots[i]||{};
-  document.getElementById('item-mat').value=s.material||'';
-  document.getElementById('item-name').value=s.name||'';
-  document.getElementById('item-amt').value=s.amount||1;
-  document.getElementById('item-cmd-data').value=s.cmdData||'';
-  renderLore(s.lore||[]);renderEnch(s.enchants||[]);renderActions(s.actions||[]);
+function selSlot(i){
+  if(!AG)return;SS=i;renderSlots();
+  document.getElementById('item-panel').style.display='';
+  document.getElementById('slot-lbl').textContent=i;
+  const s=AG.slots[i]||{};
+  document.getElementById('i-mat').value=s.mat||'';
+  document.getElementById('i-name').value=s.name||'';
+  document.getElementById('i-amt').value=s.amt||1;
+  document.getElementById('i-cmd').value=s.cmdData||'';
+  document.getElementById('i-flags').value=(s.flags||[]).join(', ');
+  renderLore(s.lore||[]);renderEnch(s.enchs||[]);renderActions(s.acts||[]);
 }
 function clearSlot(){
-  if(!activeGui||selSlot===null)return;
-  delete activeGui.slots[selSlot];
+  if(!AG||SS===null)return;
+  delete AG.slots[SS];
   document.getElementById('item-panel').style.display='none';
-  selSlot=null;renderSlots();
+  SS=null;renderSlots();
 }
-function updateItem(){
-  if(!activeGui||selSlot===null)return;
-  if(!activeGui.slots[selSlot])activeGui.slots[selSlot]={lore:[],enchants:[],actions:[]};
-  const s=activeGui.slots[selSlot];
-  s.material=document.getElementById('item-mat').value.trim();
-  s.name=document.getElementById('item-name').value;
-  s.amount=parseInt(document.getElementById('item-amt').value)||1;
-  s.cmdData=document.getElementById('item-cmd-data').value.trim();
+function updItem(){
+  if(!AG||SS===null)return;
+  if(!AG.slots[SS])AG.slots[SS]={lore:[],enchs:[],acts:[]};
+  const s=AG.slots[SS];
+  s.mat=document.getElementById('i-mat').value.trim().toLowerCase().replace(/ /g,'_');
+  s.name=document.getElementById('i-name').value;
+  s.amt=parseInt(document.getElementById('i-amt').value)||1;
+  s.cmdData=document.getElementById('i-cmd').value.trim();
+  s.flags=document.getElementById('i-flags').value.split(',').map(x=>x.trim()).filter(Boolean);
   renderSlots();
 }
-function getSlot(){
-  if(!activeGui||selSlot===null)return null;
-  if(!activeGui.slots[selSlot])activeGui.slots[selSlot]={lore:[],enchants:[],actions:[]};
-  return activeGui.slots[selSlot];
-}
-function renderLore(lines){
-  document.getElementById('lore-list').innerHTML=lines.map((l,i)=>`<div class="lore-row">
-    <input type="text" value="${esc(l)}" oninput="updateLore(${i},this.value)" placeholder="&7Lore line">
-    <button class="del-btn" onclick="removeLore(${i})"><i class="ti ti-x" style="font-size:12px"></i></button>
+function gs(){if(!AG||SS===null)return null;if(!AG.slots[SS])AG.slots[SS]={lore:[],enchs:[],acts:[]};return AG.slots[SS];}
+function renderLore(a){
+  document.getElementById('lore-list').innerHTML=a.map((l,i)=>`<div class="lrow">
+    <input type="text" value="${esc(l)}" oninput="updLore(${i},this.value)" placeholder="&7Lore text">
+    <button class="xbtn" onclick="rmLore(${i})"><i class="ti ti-x" style="font-size:12px"></i></button>
   </div>`).join('');
 }
-function addLore(){const s=getSlot();if(!s)return;s.lore=s.lore||[];s.lore.push('');renderLore(s.lore);}
-function updateLore(i,v){const s=getSlot();if(s)s.lore[i]=v;}
-function removeLore(i){const s=getSlot();if(s){s.lore.splice(i,1);renderLore(s.lore);}}
-function renderEnch(list){
-  document.getElementById('ench-list').innerHTML=list.map((e,i)=>`<div class="ench-row">
-    <select onchange="updateEnch(${i},'name',this.value)">${ENCHS.map(n=>`<option${e.name===n?' selected':''}>${n}</option>`).join('')}</select>
-    <input type="number" value="${e.level||1}" min="1" max="10" oninput="updateEnch(${i},'level',this.value)" placeholder="lvl">
-    <button class="del-btn" onclick="removeEnch(${i})"><i class="ti ti-x" style="font-size:12px"></i></button>
+function addLore(){const s=gs();if(!s)return;s.lore.push('');renderLore(s.lore);}
+function updLore(i,v){const s=gs();if(s)s.lore[i]=v;}
+function rmLore(i){const s=gs();if(s){s.lore.splice(i,1);renderLore(s.lore);}}
+function renderEnch(a){
+  document.getElementById('ench-list').innerHTML=a.map((e,i)=>`<div class="erow">
+    <select onchange="updEnch(${i},'n',this.value)">${ENCHS.map(n=>`<option${e.n===n?' selected':''}>${n}</option>`).join('')}</select>
+    <input type="number" value="${e.l||1}" min="1" max="10" oninput="updEnch(${i},'l',this.value)" placeholder="lvl">
+    <button class="xbtn" onclick="rmEnch(${i})"><i class="ti ti-x" style="font-size:12px"></i></button>
   </div>`).join('');
 }
-function addEnch(){const s=getSlot();if(!s)return;s.enchants=s.enchants||[];s.enchants.push({name:'sharpness',level:1});renderEnch(s.enchants);}
-function updateEnch(i,k,v){const s=getSlot();if(s)s.enchants[i][k]=v;}
-function removeEnch(i){const s=getSlot();if(s){s.enchants.splice(i,1);renderEnch(s.enchants);}}
-function renderActions(acts){
-  document.getElementById('action-list').innerHTML=acts.map((a,i)=>`<div class="action-row">
-    <select onchange="updateAct(${i},'type',this.value)">${Object.keys(ACT).map(k=>`<option value="${k}"${a.type===k?' selected':''}>${ACT[k]}</option>`).join('')}</select>
-    ${a.type!=='close_gui'?`<input type="text" value="${esc(a.value||'')}" placeholder="${ACT_PH[a.type]||''}" oninput="updateAct(${i},'value',this.value)">`:'<span style="color:var(--mc-text-dim);font-size:11px;flex:1">closes the inventory</span>'}
-    <button class="del-btn" onclick="removeAct(${i})"><i class="ti ti-x" style="font-size:12px"></i></button>
+function addEnch(){const s=gs();if(!s)return;s.enchs.push({n:'sharpness',l:1});renderEnch(s.enchs);}
+function updEnch(i,k,v){const s=gs();if(s)s.enchs[i][k]=v;}
+function rmEnch(i){const s=gs();if(s){s.enchs.splice(i,1);renderEnch(s.enchs);}}
+function renderActions(a){
+  document.getElementById('action-list').innerHTML=a.map((ac,i)=>`<div class="arow">
+    <select onchange="updAct(${i},'t',this.value)">${Object.keys(ACTS).map(k=>`<option value="${k}"${ac.t===k?' selected':''}>${ACTS[k].l}</option>`).join('')}</select>
+    ${ACTS[ac.t].ph!==null?`<input type="text" value="${esc(ac.v||'')}" placeholder="${ACTS[ac.t].ph}" oninput="updAct(${i},'v',this.value)">`:'<span class="noval">closes inventory</span>'}
+    <button class="xbtn" onclick="rmAct(${i})"><i class="ti ti-x" style="font-size:12px"></i></button>
   </div>`).join('');
 }
-function addAction(){const s=getSlot();if(!s)return;s.actions=s.actions||[];s.actions.push({type:'run_command',value:''});renderActions(s.actions);}
-function updateAct(i,k,v){const s=getSlot();if(s){s.actions[i][k]=v;renderActions(s.actions);}}
-function removeAct(i){const s=getSlot();if(s){s.actions.splice(i,1);renderActions(s.actions);}}
+function addAction(){const s=gs();if(!s)return;s.acts.push({t:'run_cmd',v:''});renderActions(s.acts);}
+function updAct(i,k,v){const s=gs();if(s){s.acts[i][k]=v;renderActions(s.acts);}}
+function rmAct(i){const s=gs();if(s){s.acts.splice(i,1);renderActions(s.acts);}}
 
 function genCode(){
-  if(!guis.length)return '# No GUIs created yet.\n# Go to the Build tab and create a GUI first.';
-  let out='# Generated by Skript GUI Builder\n# Requires: Skript 2.15.3+ and skript-gui addon\n# Paper 26.1.2\n\n';
+  if(!guis.length)return'# No GUIs built yet.\n# Go to the Build tab and create a GUI.';
+  let out='# Generated by Skript GUI Builder\n# Native Skript 2.15 — no addons required\n# Paper 26.1.2\n# Drop in: /plugins/Skript/scripts/\n# Reload: /skript reload all\n\n';
   for(const g of guis){
-    const cmd=(g.cmd||'/mygui').replace(/^\//,'');
-    const title=mc2sk(g.title||'GUI');
+    const rawCmd=(g.cmd||'/gui').replace(/^\//,'');
+    const title=mc(g.title||'GUI');
     const count=sc(g);
-    out+=`# ---- ${strip(g.title||'GUI')} ----\n`;
-    out+=`command /${cmd}:\n`;
-    if(g.perm)out+=`    permission: ${g.perm}\n    permission message: &cNo permission.\n`;
-    out+=`    trigger:\n        open gui named "${title}" with ${count} slots to player\n\n`;
-    out+=`on inventory open:\n    if name of event-inventory is "${title}":\n`;
-    const filled=Object.keys(g.slots).map(Number).sort((a,b)=>a-b).filter(i=>g.slots[i]&&g.slots[i].material);
-    if(!filled.length){out+=`        # No items configured yet\n`;}
-    else{for(const si of filled){
-      const s=g.slots[si];
-      const mat=s.material.toLowerCase().replace(/ /g,'_');
-      const nm=s.name?` named "${mc2sk(s.name)}"`:'';
-      const amt=s.amount>1?`${s.amount} of `:'';
-      let ench='';
-      if(s.enchants&&s.enchants.length)ench=' with '+s.enchants.map(e=>`enchantment of ${e.name} ${e.level}`).join(' and ');
-      out+=`        set slot ${si} of event-inventory to ${amt}${mat}${nm}${ench}\n`;
-      if(s.lore&&s.lore.length)out+=`        set lore of slot ${si} of event-inventory to ${s.lore.map(l=>`"${mc2sk(l)}"`).join(', ')}\n`;
-      if(s.cmdData)out+=`        set custom model data of slot ${si} of event-inventory to ${s.cmdData}\n`;
-    }}
+    const qvar=g.qvar||'quest';
+    const aliases=g.alias?g.alias.split(',').map(a=>a.trim().replace(/^\//,'')).filter(Boolean):[];
+
+    out+=`# ════════════════════════════════════\n`;
+    out+=`# GUI: ${strip(g.title||'GUI')}\n`;
+    out+=`# ════════════════════════════════════\n\n`;
+
+    // command block
+    out+=`command /${rawCmd}`;
+    if(aliases.length)out+=` [${aliases.map(a=>'/'+a).join('] [')}]`;
+    out+=':\n';
+    if(g.perm){
+      out+=ind(1,`permission: ${g.perm}\n`);
+      out+=ind(1,`permission message: ${mc(g.noperm||"&cNo permission.")}\n`);
+    }
+    out+=ind(1,'trigger:\n');
+    if(g.sound) out+=ind(2,`play sound "${g.sound}" to player\n`);
+    out+=ind(2,`open chest with ${count} slots named "${title}" to player\n`);
     out+='\n';
-    const clickable=filled.filter(si=>g.slots[si].actions&&g.slots[si].actions.length);
-    if(clickable.length){
-      out+=`on inventory click:\n    if name of event-inventory is "${title}":\n        cancel event\n`;
-      for(const si of clickable){
+
+    // inventory open — populate slots
+    const filled=Object.keys(g.slots).map(Number).sort((a,b)=>a-b).filter(i=>g.slots[i]&&g.slots[i].mat);
+    if(filled.length){
+      out+=`on inventory open:\n`;
+      out+=ind(1,`if name of event-inventory is "${title}":\n`);
+      for(const si of filled){
         const s=g.slots[si];
-        out+=`        if event-slot is ${si}:\n`;
-        for(const a of s.actions){switch(a.type){
-          case 'run_command':out+=`            make player execute command "${(a.value||'/help').replace(/^([^/])/,'/$1')}"\n`;break;
-          case 'run_console_cmd':out+=`            execute console command "${a.value||''}"\n`;break;
-          case 'give_item':{const p=(a.value||'diamond 1').split(' ');out+=`            give player ${p[1]||1} of ${p[0]||'diamond'}\n`;break;}
-          case 'open_gui':out+=`            close player's inventory\n            make player execute command "/${(a.value||'').replace(/^\//,'')}"\n`;break;
-          case 'quest_start':out+=`            set {${g.questvar||'quest'}.%player%.${a.value||'quest_id'}.active} to true\n            send "&aQuest started!" to player\n`;break;
-          case 'quest_complete':out+=`            set {${g.questvar||'quest'}.%player%.${a.value||'quest_id'}.complete} to true\n            send "&6Quest completed!" to player\n`;break;
-          case 'close_gui':out+=`            close player's inventory\n`;break;
-          case 'send_message':out+=`            send "${mc2sk(a.value||'')}" to player\n`;break;
-          case 'play_sound':out+=`            play sound "${a.value||'entity.player.levelup'}" to player\n`;break;
-        }}
+        const mat=s.mat.toLowerCase().replace(/ /g,'_');
+        const nm=s.name?` named "${mc(s.name)}"`:'';
+        const amt=s.amt>1?`${s.amt} `:' ';
+        let ench='';
+        if(s.enchs&&s.enchs.length)ench=' with '+s.enchs.map(e=>`enchantment of ${e.n} of level ${e.l}`).join(' and ');
+        out+=ind(2,`set slot ${si} of event-inventory to ${amt}${mat}${nm}${ench}\n`);
+        if(s.lore&&s.lore.length)
+          out+=ind(2,`set lore of slot ${si} of event-inventory to ${s.lore.map(l=>`"${mc(l)}"`).join(', ')}\n`);
+        if(s.cmdData)
+          out+=ind(2,`set custom model data of slot ${si} of event-inventory to ${s.cmdData}\n`);
+        if(s.flags&&s.flags.length)
+          out+=ind(2,`add item flag ${s.flags.join(', ')} to slot ${si} of event-inventory\n`);
+      }
+      out+='\n';
+    }
+
+    // inventory click — handle actions
+    const clickable=filled.filter(si=>AG&&g.slots[si]&&g.slots[si].acts&&g.slots[si].acts.length||(!AG&&g.slots[si]&&g.slots[si].acts&&g.slots[si].acts.length));
+    const allClickable=filled.filter(si=>g.slots[si]&&g.slots[si].acts&&g.slots[si].acts.length);
+    if(allClickable.length){
+      out+=`on inventory click:\n`;
+      out+=ind(1,`if name of event-inventory is "${title}":\n`);
+      out+=ind(2,`cancel event\n`);
+      for(const si of allClickable){
+        const s=g.slots[si];
+        out+=ind(2,`if event-slot is ${si}:\n`);
+        for(const a of s.acts){
+          switch(a.t){
+            case 'run_cmd':
+              out+=ind(3,`make player execute command "${(a.v||'/help').replace(/^([^/])/,'/$1')}"\n`);break;
+            case 'con_cmd':
+              out+=ind(3,`execute console command "${(a.v||'').replace(/%player%/g,'%player%')}"\n`);break;
+            case 'give_item':{
+              const p=(a.v||'diamond 1').trim().split(/\s+/);
+              out+=ind(3,`give ${p[1]||1} of ${p[0]||'diamond'} to player\n`);break;}
+            case 'open_gui':
+              out+=ind(3,`close player's inventory\n`);
+              out+=ind(3,`wait 1 tick\n`);
+              out+=ind(3,`make player execute command "${(a.v||'/gui').replace(/^([^/])/,'/$1')}"\n`);break;
+            case 'quest_start':
+              out+=ind(3,`set {${qvar}.%player%.${a.v||'quest_id'}.active} to true\n`);
+              out+=ind(3,`send "&aQuest started: ${a.v||'quest_id'}!" to player\n`);break;
+            case 'quest_complete':
+              out+=ind(3,`set {${qvar}.%player%.${a.v||'quest_id'}.complete} to true\n`);
+              out+=ind(3,`send "&6Quest completed: ${a.v||'quest_id'}!" to player\n`);break;
+            case 'quest_reward':
+              out+=ind(3,`giveQuestReward(player, "${a.v||'quest_id'}")\n`);break;
+            case 'send_msg':
+              out+=ind(3,`send "${mc(a.v||'')}" to player\n`);break;
+            case 'send_title':{
+              const parts=(a.v||' | ').split('|');
+              const ttl=mc((parts[0]||'').trim());
+              const sub=mc((parts[1]||'').trim());
+              out+=ind(3,`send title "${ttl}" with subtitle "${sub}" to player\n`);break;}
+            case 'play_sound':
+              out+=ind(3,`play sound "${a.v||'entity.player.levelup'}" to player at volume 1 pitch 1\n`);break;
+            case 'add_xp':
+              out+=ind(3,`give player ${parseInt(a.v)||1} experience level\n`);break;
+            case 'close_gui':
+              out+=ind(3,`close player's inventory\n`);break;
+          }
+        }
       }
       out+='\n';
     }
   }
-  return out;
+  return out.trimEnd()+'\n';
 }
+
 function setTab(t){
   ['build','code','install'].forEach((n,i)=>{
     document.getElementById('tab-'+n).style.display=n===t?'':'none';
@@ -509,14 +621,15 @@ function setTab(t){
 }
 function copyCode(){
   navigator.clipboard.writeText(genCode()).then(()=>{
-    const ok=document.getElementById('ok-msg');ok.style.display='inline';
+    const ok=document.getElementById('ok');ok.style.display='inline';
     setTimeout(()=>ok.style.display='none',2000);
   });
 }
 function dlSk(){
   const blob=new Blob([genCode()],{type:'text/plain'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-  a.download=(guis.length?strip(guis[0].title).replace(/\s+/g,'_').toLowerCase():'gui')+'_gui.sk';
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=(guis.length?strip(guis[0].title).replace(/\W+/g,'_').toLowerCase():'gui')+'_gui.sk';
   a.click();
 }
 </script>
